@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- 공허 모노리스 차지 타일 크기 1x1로 축소 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VoidMonolith"]/size</xpath>
+    <value>
+      <size>(1, 1)</size>
+    </value>
+  </Operation>
+
+  <!-- 모노리스 그래픽 표시 크기 축소 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VoidMonolith"]/graphicData/drawSize</xpath>
+    <value>
+      <drawSize>(1.2, 1.2)</drawSize>
+    </value>
+  </Operation>
+</Patch>

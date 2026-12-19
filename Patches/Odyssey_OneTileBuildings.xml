@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='PilotConsole']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='PilotConsole']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='ChemfuelTank']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='ChemfuelTank']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='LargeChemfuelTank']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='LargeChemfuelTank']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='SmallThruster']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='SmallThruster']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='LargeThruster']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='LargeThruster']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='FuelOptimizer']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='FuelOptimizer']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='SignalJammer']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='SignalJammer']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravEngine']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravEngine']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravshipShieldGenerator']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravshipShieldGenerator']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravAnchor']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='GravAnchor']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='OrbitalScanner']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='OrbitalScanner']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    <li Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='PassengerShuttle']/size</xpath>
+          <value><size>(1,1)</size></value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>/Defs/ThingDef[defName='PassengerShuttle']/graphicData/drawSize</xpath>
+          <value><drawSize>(1,1)</drawSize></value>
+        </li>
+      </operations>
+    </li>
+    </operations>
+  </Operation>
+</Patch>
+

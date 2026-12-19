@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Small Footprint</name>
+  <packageId>Lilly.GravshipSmallFootprint</packageId>
+  <author>Lilly</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Odyssey</packageId>
+      <displayName>Odyssey</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+  </loadAfter>
+  <modVersion>1.1.0</modVersion>
+  <description>Sets selected Odyssey and Biotech structures to a 1x1 footprint and scales their original graphics to 1x1.
+
+모드가 500개 가까이 도달해서 대충 만든거.</description>
+</ModMetaData>
