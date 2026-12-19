@@ -19,6 +19,7 @@ namespace Lilly.GravshipSmallFootprint
         private readonly SmallFootprintSettings settings;
         private readonly Action saveSettings;
         private readonly HashSet<string> workingSelection;
+        private bool workingHideOriginalOneTileStructures;
 
         private List<ThingDef> candidateDefinitions = new List<ThingDef>();
         private string selectedMode = AllModesKey;
@@ -34,6 +35,7 @@ namespace Lilly.GravshipSmallFootprint
             this.settings = settings;
             this.saveSettings = saveSettings;
             workingSelection = new HashSet<string>(settings.GetSelectedDefNames(), StringComparer.Ordinal);
+            workingHideOriginalOneTileStructures = settings.HideOriginalOneTileStructures;
 
             doCloseX = true;
             doCloseButton = false;
@@ -81,8 +83,13 @@ namespace Lilly.GravshipSmallFootprint
 
             float footerY = inRect.yMax - footerHeight + 4f;
             int selectedCount = workingSelection.Count;
-            Widgets.Label(new Rect(inRect.x + 4f, footerY + 4f, inRect.width - 270f, 28f),
-                "선택됨: " + selectedCount + "개  |  저장해야 설정에 반영됩니다.");
+            Widgets.CheckboxLabeled(
+                new Rect(inRect.x + 4f, footerY, 260f, 32f),
+                "원래 1칸 구조물 숨기기",
+                ref workingHideOriginalOneTileStructures);
+
+            Widgets.Label(new Rect(inRect.x + 270f, footerY + 4f, inRect.width - 500f, 28f),
+                "선택됨: " + selectedCount + "개 (숨긴 구조물 포함)");
 
             if (Widgets.ButtonText(new Rect(inRect.xMax - 222f, footerY, 104f, 32f), "취소"))
             {
@@ -92,6 +99,7 @@ namespace Lilly.GravshipSmallFootprint
             if (Widgets.ButtonText(new Rect(inRect.xMax - 108f, footerY, 104f, 32f), "저장"))
             {
                 settings.SetSelectedDefNames(workingSelection);
+                settings.HideOriginalOneTileStructures = workingHideOriginalOneTileStructures;
                 if (saveSettings != null)
                 {
                     saveSettings();
@@ -105,7 +113,8 @@ namespace Lilly.GravshipSmallFootprint
             Widgets.DrawMenuSection(rect);
             Widgets.Label(new Rect(rect.x + 8f, rect.y + 6f, rect.width - 16f, 24f), "모드 목록");
 
-            List<string> modes = candidateDefinitions
+            List<ThingDef> modeDefinitions = GetDefinitionsAfterVisibilityFilter();
+            List<string> modes = modeDefinitions
                 .Select(SmallFootprintRuntime.GetSourceName)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
@@ -116,7 +125,7 @@ namespace Lilly.GravshipSmallFootprint
                 new Rect(rect.x + 6f, rect.y + 34f, rect.width - 12f, rect.height - 40f),
                 modes,
                 value => value == AllModesKey
-                    ? "전체 모드 (" + candidateDefinitions.Count + ")"
+                    ? "전체 모드 (" + modeDefinitions.Count + ")"
                     : value + " (" + CountForMode(value) + ")",
                 selectedMode,
                 value =>
@@ -299,9 +308,21 @@ namespace Lilly.GravshipSmallFootprint
             }
         }
 
+        private List<ThingDef> GetDefinitionsAfterVisibilityFilter()
+        {
+            if (!workingHideOriginalOneTileStructures)
+            {
+                return candidateDefinitions;
+            }
+
+            return candidateDefinitions
+                .Where(def => !SmallFootprintRuntime.WasOriginallyOneTile(def))
+                .ToList();
+        }
+
         private List<ThingDef> GetFilteredDefinitions()
         {
-            IEnumerable<ThingDef> query = candidateDefinitions;
+            IEnumerable<ThingDef> query = GetDefinitionsAfterVisibilityFilter();
 
             if (selectedMode != AllModesKey)
             {
@@ -334,7 +355,7 @@ namespace Lilly.GravshipSmallFootprint
 
         private List<string> GetCategoryKeys()
         {
-            IEnumerable<ThingDef> query = candidateDefinitions;
+            IEnumerable<ThingDef> query = GetDefinitionsAfterVisibilityFilter();
 
             if (selectedMode != AllModesKey)
             {
@@ -374,7 +395,7 @@ namespace Lilly.GravshipSmallFootprint
 
         private int CountForMode(string mode)
         {
-            return candidateDefinitions.Count(def => string.Equals(
+            return GetDefinitionsAfterVisibilityFilter().Count(def => string.Equals(
                 SmallFootprintRuntime.GetSourceName(def),
                 mode,
                 StringComparison.OrdinalIgnoreCase));
@@ -382,7 +403,7 @@ namespace Lilly.GravshipSmallFootprint
 
         private int CountForCategory(string category)
         {
-            IEnumerable<ThingDef> query = candidateDefinitions;
+            IEnumerable<ThingDef> query = GetDefinitionsAfterVisibilityFilter();
 
             if (selectedMode != AllModesKey)
             {

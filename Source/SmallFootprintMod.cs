@@ -13,8 +13,12 @@ namespace Lilly.GravshipSmallFootprint
             settings = GetSettings<SmallFootprintSettings>();
             settings.InitializeDefaultsIfNeeded();
 
-            // 모든 모드의 Def 로드가 끝난 뒤, 새 게임과 기존 세이브 모두에 동일하게 적용한다.
-            LongEventHandler.ExecuteWhenFinished(() => SmallFootprintRuntime.ApplySelectedDefinitions(settings));
+            // 모든 모드의 Def 로드가 끝난 뒤, 원래 크기를 기록하고 선택 항목을 적용한다.
+            LongEventHandler.ExecuteWhenFinished(() =>
+            {
+                SmallFootprintRuntime.CaptureOriginalFootprints();
+                SmallFootprintRuntime.ApplySelectedDefinitions(settings);
+            });
         }
 
         public override string SettingsCategory()

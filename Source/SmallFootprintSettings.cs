@@ -8,7 +8,14 @@ namespace Lilly.GravshipSmallFootprint
     public class SmallFootprintSettings : ModSettings
     {
         private bool hasInitializedSelection;
+        private bool hideOriginalOneTileStructures;
         private List<string> selectedDefNames = new List<string>();
+
+        public bool HideOriginalOneTileStructures
+        {
+            get { return hideOriginalOneTileStructures; }
+            set { hideOriginalOneTileStructures = value; }
+        }
 
         private static readonly string[] DefaultSelectedDefNames =
         {
@@ -98,6 +105,7 @@ namespace Lilly.GravshipSmallFootprint
             base.ExposeData();
             Scribe_Collections.Look(ref selectedDefNames, "selectedDefNames", LookMode.Value);
             Scribe_Values.Look(ref hasInitializedSelection, "hasInitializedSelection", false);
+            Scribe_Values.Look(ref hideOriginalOneTileStructures, "hideOriginalOneTileStructures", false);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

@@ -12,6 +12,8 @@ namespace Lilly.GravshipSmallFootprint
         private const string VoidMonolithDefName = "VoidMonolith";
         private static readonly FieldInfo CachedGraphicField =
             typeof(GraphicData).GetField("cachedGraphic", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly HashSet<string> OriginalOneTileDefNames = new HashSet<string>(StringComparer.Ordinal);
+        private static bool originalFootprintsCaptured;
 
         public static List<ThingDef> GetSelectableDefinitions()
         {
@@ -22,6 +24,42 @@ namespace Lilly.GravshipSmallFootprint
                 .ThenBy(def => def.LabelCap.ToString(), StringComparer.OrdinalIgnoreCase)
                 .ThenBy(def => def.defName, StringComparer.Ordinal)
                 .ToList();
+        }
+
+        public static void CaptureOriginalFootprints()
+        {
+            if (originalFootprintsCaptured)
+            {
+                return;
+            }
+
+            OriginalOneTileDefNames.Clear();
+
+            foreach (ThingDef def in GetSelectableDefinitions())
+            {
+                if (def.size.x == 1 && def.size.z == 1)
+                {
+                    OriginalOneTileDefNames.Add(def.defName);
+                }
+            }
+
+            originalFootprintsCaptured = true;
+            Log.Message("[Small Footprint] 원래 1x1 구조물 " + OriginalOneTileDefNames.Count + "개를 식별했습니다.");
+        }
+
+        public static bool WasOriginallyOneTile(ThingDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            if (!originalFootprintsCaptured)
+            {
+                CaptureOriginalFootprints();
+            }
+
+            return OriginalOneTileDefNames.Contains(def.defName);
         }
 
         public static bool IsSelectableBuilding(ThingDef def)
