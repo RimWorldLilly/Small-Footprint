@@ -9,12 +9,19 @@ namespace Lilly.GravshipSmallFootprint
     {
         private bool hasInitializedSelection;
         private bool hideOriginalOneTileStructures;
+        private int additionalGraphicScalePercent;
         private List<string> selectedDefNames = new List<string>();
 
         public bool HideOriginalOneTileStructures
         {
             get { return hideOriginalOneTileStructures; }
             set { hideOriginalOneTileStructures = value; }
+        }
+
+        public int AdditionalGraphicScalePercent
+        {
+            get { return additionalGraphicScalePercent; }
+            set { additionalGraphicScalePercent = Math.Max(0, Math.Min(500, value)); }
         }
 
         private static readonly string[] DefaultSelectedDefNames =
@@ -106,9 +113,12 @@ namespace Lilly.GravshipSmallFootprint
             Scribe_Collections.Look(ref selectedDefNames, "selectedDefNames", LookMode.Value);
             Scribe_Values.Look(ref hasInitializedSelection, "hasInitializedSelection", false);
             Scribe_Values.Look(ref hideOriginalOneTileStructures, "hideOriginalOneTileStructures", false);
+            Scribe_Values.Look(ref additionalGraphicScalePercent, "additionalGraphicScalePercent", 0);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                additionalGraphicScalePercent = Math.Max(0, Math.Min(500, additionalGraphicScalePercent));
+
                 if (selectedDefNames == null)
                 {
                     selectedDefNames = new List<string>();

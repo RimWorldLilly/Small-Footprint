@@ -89,6 +89,7 @@ namespace Lilly.GravshipSmallFootprint
 
             List<ThingDef> definitions = GetSelectableDefinitions();
             int appliedCount = 0;
+            float graphicScale = 1f + settings.AdditionalGraphicScalePercent / 100f;
 
             foreach (ThingDef def in definitions)
             {
@@ -101,11 +102,8 @@ namespace Lilly.GravshipSmallFootprint
 
                 if (def.graphicData != null)
                 {
-                    Vector2 targetDrawSize = def.defName == VoidMonolithDefName
-                        ? new Vector2(1.2f, 1.2f)
-                        : Vector2.one;
-
-                    def.graphicData.drawSize = targetDrawSize;
+                    // 0%는 정확히 1x1이며, 추가 확대는 이미지에만 적용한다.
+                    def.graphicData.drawSize = new Vector2(graphicScale, graphicScale);
                     RefreshGraphic(def);
                 }
 
@@ -117,7 +115,8 @@ namespace Lilly.GravshipSmallFootprint
                 appliedCount++;
             }
 
-            Log.Message("[Small Footprint] 적용 완료: " + appliedCount + "개 구조물의 점유 크기를 1x1로 설정했습니다.");
+            Log.Message("[Small Footprint] 적용 완료: " + appliedCount + "개 구조물의 점유 크기를 1x1로 설정하고 그래픽을 "
+                + graphicScale.ToString("0.##") + "x 확대했습니다.");
             return appliedCount;
         }
 
