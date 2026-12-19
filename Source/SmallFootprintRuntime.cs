@@ -160,9 +160,46 @@ namespace Lilly.GravshipSmallFootprint
                 appliedCount++;
             }
 
-            Log.Message("[Small Footprint] 적용 완료: " + appliedCount + "개 구조물의 점유 크기를 1x1로 설정하고 그래픽을 "
+            // RimWorld는 건물 본체와 별도로 Blueprint/설치 Blueprint/Frame Def를 만들면서
+            // 생성 당시의 원래 크기를 복사한다. 본체만 변경하면 배치/건설 중에는 이전
+            // 크기의 OccupiedRect가 사용되므로 연결된 보조 Def도 함께 변경한다.
+            int adjustedStageDefCount = ApplyBlueprintAndFrameFootprints(settings);
+
+            Log.Message("[Small Footprint] 적용 완료: " + appliedCount
+                + "개 구조물 본체 및 " + adjustedStageDefCount
+                + "개 청사진/설치 청사진/건설 프레임의 점유 크기를 1x1로 설정했습니다. 그래픽은 "
                 + graphicScale.ToString("0.##") + "x 확대했습니다.");
             return appliedCount;
+        }
+
+        private static int ApplyBlueprintAndFrameFootprints(SmallFootprintSettings settings)
+        {
+            int adjustedCount = 0;
+            IntVec2 targetSize = new IntVec2(1, 1);
+
+            foreach (ThingDef stageDef in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!stageDef.IsBlueprint && !stageDef.IsFrame)
+                {
+                    continue;
+                }
+
+                ThingDef buildingDef = stageDef.entityDefToBuild as ThingDef;
+                if (buildingDef == null || !settings.IsSelected(buildingDef.defName))
+                {
+                    continue;
+                }
+
+                if (stageDef.size.x == targetSize.x && stageDef.size.z == targetSize.z)
+                {
+                    continue;
+                }
+
+                stageDef.size = targetSize;
+                adjustedCount++;
+            }
+
+            return adjustedCount;
         }
 
         private static void ApplyGraphicScaleAndOffsets(ThingDef def, Vector2 targetDrawSize)
