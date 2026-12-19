@@ -13,7 +13,19 @@ namespace Lilly.GravshipSmallFootprint
         private static readonly FieldInfo CachedGraphicField =
             typeof(GraphicData).GetField("cachedGraphic", BindingFlags.Instance | BindingFlags.NonPublic);
         private static readonly HashSet<string> OriginalOneTileDefNames = new HashSet<string>(StringComparer.Ordinal);
+        private static readonly Dictionary<string, OriginalGraphicSettings> OriginalGraphicSettingsByDefName =
+            new Dictionary<string, OriginalGraphicSettings>(StringComparer.Ordinal);
         private static bool originalFootprintsCaptured;
+
+        private sealed class OriginalGraphicSettings
+        {
+            public Vector2 DrawSize;
+            public Vector3 DrawOffset;
+            public Vector3? DrawOffsetNorth;
+            public Vector3? DrawOffsetEast;
+            public Vector3? DrawOffsetSouth;
+            public Vector3? DrawOffsetWest;
+        }
 
         public static List<ThingDef> GetSelectableDefinitions()
         {
@@ -34,6 +46,7 @@ namespace Lilly.GravshipSmallFootprint
             }
 
             OriginalOneTileDefNames.Clear();
+            OriginalGraphicSettingsByDefName.Clear();
 
             foreach (ThingDef def in GetSelectableDefinitions())
             {
@@ -41,10 +54,25 @@ namespace Lilly.GravshipSmallFootprint
                 {
                     OriginalOneTileDefNames.Add(def.defName);
                 }
+
+                if (def.graphicData != null)
+                {
+                    GraphicData graphicData = def.graphicData;
+                    OriginalGraphicSettingsByDefName[def.defName] = new OriginalGraphicSettings
+                    {
+                        DrawSize = graphicData.drawSize,
+                        DrawOffset = graphicData.drawOffset,
+                        DrawOffsetNorth = graphicData.drawOffsetNorth,
+                        DrawOffsetEast = graphicData.drawOffsetEast,
+                        DrawOffsetSouth = graphicData.drawOffsetSouth,
+                        DrawOffsetWest = graphicData.drawOffsetWest
+                    };
+                }
             }
 
             originalFootprintsCaptured = true;
-            Log.Message("[Small Footprint] 원래 1x1 구조물 " + OriginalOneTileDefNames.Count + "개를 식별했습니다.");
+            Log.Message("[Small Footprint] 원래 1x1 구조물 " + OriginalOneTileDefNames.Count
+                + "개와 그래픽 오프셋 " + OriginalGraphicSettingsByDefName.Count + "개의 원본 정보를 기록했습니다.");
         }
 
         public static bool WasOriginallyOneTile(ThingDef def)
@@ -87,6 +115,11 @@ namespace Lilly.GravshipSmallFootprint
                 return 0;
             }
 
+            if (!originalFootprintsCaptured)
+            {
+                CaptureOriginalFootprints();
+            }
+
             List<ThingDef> definitions = GetSelectableDefinitions();
             int appliedCount = 0;
             float graphicScale = 1f + settings.AdditionalGraphicScalePercent / 100f;
@@ -102,14 +135,26 @@ namespace Lilly.GravshipSmallFootprint
 
                 if (def.graphicData != null)
                 {
-                    // 0%는 정확히 1x1이며, 추가 확대는 이미지에만 적용한다.
-                    def.graphicData.drawSize = new Vector2(graphicScale, graphicScale);
+                    Vector2 targetDrawSize = new Vector2(graphicScale, graphicScale);
+                    ApplyGraphicScaleAndOffsets(def, targetDrawSize);
                     RefreshGraphic(def);
                 }
 
                 if (def.hasInteractionCell)
                 {
-                    def.interactionCellOffset = CorrectInteractionOffset(def);
+                    def.interactionCellOffset = CorrectInteractionOffset(def.interactionCellOffset);
+                }
+
+                // 일부 다중 상호작용 건물은 hasInteractionCell 대신 오프셋 목록을 사용한다.
+                if (def.multipleInteractionCellOffsets != null && def.multipleInteractionCellOffsets.Count > 0)
+                {
+                    List<IntVec3> correctedOffsets = def.multipleInteractionCellOffsets
+                        .Select(CorrectInteractionOffset)
+                        .Distinct()
+                        .ToList();
+
+                    def.multipleInteractionCellOffsets.Clear();
+                    def.multipleInteractionCellOffsets.AddRange(correctedOffsets);
                 }
 
                 appliedCount++;
@@ -120,10 +165,70 @@ namespace Lilly.GravshipSmallFootprint
             return appliedCount;
         }
 
-        private static IntVec3 CorrectInteractionOffset(ThingDef def)
+        private static void ApplyGraphicScaleAndOffsets(ThingDef def, Vector2 targetDrawSize)
         {
-            IntVec3 offset = def.interactionCellOffset;
+            GraphicData graphicData = def.graphicData;
+            if (graphicData == null)
+            {
+                return;
+            }
 
+            OriginalGraphicSettings original;
+            if (!OriginalGraphicSettingsByDefName.TryGetValue(def.defName, out original))
+            {
+                // 예외적인 후발 Def에도 안전하게 대응한다.
+                original = new OriginalGraphicSettings
+                {
+                    DrawSize = graphicData.drawSize,
+                    DrawOffset = graphicData.drawOffset,
+                    DrawOffsetNorth = graphicData.drawOffsetNorth,
+                    DrawOffsetEast = graphicData.drawOffsetEast,
+                    DrawOffsetSouth = graphicData.drawOffsetSouth,
+                    DrawOffsetWest = graphicData.drawOffsetWest
+                };
+                OriginalGraphicSettingsByDefName[def.defName] = original;
+            }
+
+            float scaleX = GetSafeScale(targetDrawSize.x, original.DrawSize.x);
+            float scaleZ = GetSafeScale(targetDrawSize.y, original.DrawSize.y);
+
+            graphicData.drawSize = targetDrawSize;
+
+            // drawOffset도 원본 이미지 크기에 비례시켜 축소/확대된 그래픽과 위치를 일치시킨다.
+            graphicData.drawOffset = ScaleDrawOffset(original.DrawOffset, scaleX, scaleZ);
+            graphicData.drawOffsetNorth = ScaleDrawOffset(original.DrawOffsetNorth, scaleX, scaleZ);
+            graphicData.drawOffsetEast = ScaleDrawOffset(original.DrawOffsetEast, scaleX, scaleZ);
+            graphicData.drawOffsetSouth = ScaleDrawOffset(original.DrawOffsetSouth, scaleX, scaleZ);
+            graphicData.drawOffsetWest = ScaleDrawOffset(original.DrawOffsetWest, scaleX, scaleZ);
+        }
+
+        private static float GetSafeScale(float targetSize, float originalSize)
+        {
+            if (Math.Abs(originalSize) < 0.0001f)
+            {
+                return 1f;
+            }
+
+            return targetSize / originalSize;
+        }
+
+        private static Vector3 ScaleDrawOffset(Vector3 offset, float scaleX, float scaleZ)
+        {
+            return new Vector3(offset.x * scaleX, offset.y, offset.z * scaleZ);
+        }
+
+        private static Vector3? ScaleDrawOffset(Vector3? offset, float scaleX, float scaleZ)
+        {
+            if (!offset.HasValue)
+            {
+                return null;
+            }
+
+            return ScaleDrawOffset(offset.Value, scaleX, scaleZ);
+        }
+
+        private static IntVec3 CorrectInteractionOffset(IntVec3 offset)
+        {
             // 기존 상호작용 위치가 1x1 건물의 바로 인접한 칸이면 원래 위치를 유지한다.
             if ((offset.x != 0 || offset.z != 0)
                 && Math.Abs(offset.x) <= 1
@@ -162,7 +267,7 @@ namespace Lilly.GravshipSmallFootprint
 
             try
             {
-                // GraphicData 내부 캐시를 비워 새 drawSize로 그래픽을 다시 만들게 한다.
+                // GraphicData 내부 캐시를 비워 새 drawSize와 drawOffset으로 그래픽을 다시 만들게 한다.
                 CachedGraphicField.SetValue(def.graphicData, null);
                 def.graphic = def.graphicData.Graphic;
             }
