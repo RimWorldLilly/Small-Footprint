@@ -1,8 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Small Footprint</name>
   <packageId>Lilly.GravshipSmallFootprint</packageId>
   <author>Lilly</author>
+  <url>https://github.com/RimWorldLilly/Small-Footprint</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -20,8 +21,17 @@
     <li>Ludeon.RimWorld.Odyssey</li>
     <li>Ludeon.RimWorld.Biotech</li>
   </loadAfter>
-  <modVersion>1.1.0</modVersion>
-  <description>Sets selected Odyssey and Biotech structures to a 1x1 footprint and scales their original graphics to 1x1.
+  <modVersion>1.2.2</modVersion>
+  <description>활성화된 모드의 건축 구조물을 검색하고 선택해 1x1 크기로 축소합니다.
 
-모드가 500개 가까이 도달해서 대충 만든거.</description>
+[주요 기능]
+- 출처 모드와 건축 카테고리별 구조물 필터링
+- 구조물별 체크 및 목록 전체 선택/해제
+- 원본 구조물 아이콘을 80x80 픽셀 정사각형으로 미리보기
+- 선택한 구조물의 점유 크기를 1x1로 변경
+- 원본 텍스처를 유지하면서 그래픽 표시 크기를 1x1로 축소
+- 상호작용 지점이 있는 구조물의 위치와 방향 자동 보정
+- 게임 시작 시 Def 로드 후 적용하며 모드 설정에 선택 목록 저장
+
+기본 선택에는 기존 Odyssey/Biotech 구조물 36종과 VoidMonolith를 포함한 37종이 들어 있습니다. VoidMonolith의 그래픽 표시 크기는 기존과 동일한 1.2x1.2를 유지합니다.</description>
 </ModMetaData>
