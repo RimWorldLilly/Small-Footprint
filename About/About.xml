@@ -4,39 +4,64 @@
   <packageId>Lilly.GravshipSmallFootprint</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Small-Footprint</url>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>Ludeon.RimWorld.Odyssey</packageId>
-      <displayName>Odyssey</displayName>
-    </li>
-    <li>
-      <packageId>Ludeon.RimWorld.Biotech</packageId>
-      <displayName>Biotech</displayName>
-    </li>
+    <li><packageId>Ludeon.RimWorld.Odyssey</packageId><displayName>Odyssey</displayName></li>
+    <li><packageId>Ludeon.RimWorld.Biotech</packageId><displayName>Biotech</displayName></li>
   </modDependencies>
-  <loadAfter>
-    <li>Ludeon.RimWorld.Odyssey</li>
-    <li>Ludeon.RimWorld.Biotech</li>
-  </loadAfter>
-  <modVersion>1.4.6</modVersion>
-  <description>활성화된 모드의 건축 구조물을 검색하고 선택해 실제 점유 공간을 1x1로 축소합니다. 건설 및 설치 단계도 동일하게 1x1로 처리합니다.
+  <loadAfter><li>Ludeon.RimWorld.Odyssey</li><li>Ludeon.RimWorld.Biotech</li></loadAfter>
+  <modVersion IgnoreIfNoMatchingField="True">1.4.8</modVersion>
+  <description>[한국어]
+활성화된 모드에서 건축 가능한 구조물을 검색하고 선택해 실제 점유 공간을 1x1로 축소하는 RimWorld 1.7 모드입니다. 구조물 본체뿐 아니라 건설·설치·재설치 단계에 사용되는 관련 청사진과 프레임도 함께 1x1로 처리합니다.
 
-[주요 기능]
-- 출처 모드와 건축 카테고리별 구조물 필터링
-- 구조물별 체크 및 목록 전체 선택/해제
-- 원본 구조물 아이콘을 80x80 픽셀 정사각형으로 미리보기
-- 원래 점유 크기가 1x1인 구조물을 선택 목록에서 숨기는 필터
-- 선택한 구조물의 실제 점유 크기를 1x1로 변경
-- 건설 청사진, 설치/재설치 청사진, 건설 프레임도 1x1 점유 크기로 변경
-- 이미지 기준 표시 크기를 1x1로 설정하고, 모드 옵션에서 0~500% 추가 확대
-- 이미지 축소/확대 비율에 맞춰 기본 및 방향별 그래픽 위치 오프셋 보정
-- 단일 및 다중 상호작용 지점의 위치 보정
-- 0%는 이미지 1x1, 50%는 1.5x1.5, 100%는 2x2 크기로 표시
-- VoidMonolith도 다른 구조물과 동일한 이미지 확대 설정 사용
-- 게임 시작 시 Def 로드 후 적용하며 모드 설정에 선택 목록과 확대 비율 저장
+[구조물 선택]
+• 출처 모드와 건축 카테고리별로 구조물을 필터링하고, 구조물 아이콘을 80×80 픽셀 정사각형으로 미리 볼 수 있습니다.
+• 검색, 개별 체크, 현재 목록 전체 선택 및 전체 해제를 지원합니다.
+• 원래부터 점유 크기가 1×1인 구조물을 목록에서 숨길 수 있습니다. 이 옵션은 목록 표시만 바꾸며 이미 선택된 구조물의 선택 상태나 적용 결과를 바꾸지 않습니다.
+• 플레이어가 건축할 수 있는 구조물을 선택 대상으로 삼으며, VoidMonolith는 별도 기본 대상에 포함됩니다.
+• 최초 기본 선택에는 Odyssey/Biotech 구조물 36종과 VoidMonolith를 합쳐 37종이 들어 있습니다. 이후 새로 발견되는 구조물이 자동으로 선택되지는 않습니다.
 
-기본 선택에는 기존 Odyssey/Biotech 구조물 36종과 VoidMonolith를 포함한 37종이 들어 있습니다. 이미지 확대는 실제 건축 점유 공간을 변경하지 않습니다.</description>
+[실제 점유 크기]
+• 선택한 구조물 ThingDef의 실제 점유 크기를 1×1로 변경합니다.
+• 연결된 건설 청사진, 설치/재설치 청사진, 건설 프레임의 점유 크기도 1×1로 변경하므로 건설 중이나 설치·재설치 배치 단계에서 원래 크기의 공간이 남지 않습니다.
+• 이미지 표시 크기는 실제 점유 크기와 별도로 조정합니다. 이미지 크기를 확대해도 건축 점유 공간은 1×1로 유지됩니다.
+
+[이미지 크기 및 위치 보정]
+• 이미지의 기준 표시 크기는 1×1이며, 모드 옵션에서 0~500%의 추가 확대 비율을 정수로 설정할 수 있습니다.
+• 0%는 1×1, 50%는 1.5×1.5, 100%는 2×2 표시 크기입니다.
+• 그래픽 축소·확대 비율에 맞춰 기본 및 방향별 그래픽 위치 오프셋을 보정해 의자 등 큰 가구 이미지가 칸 밖으로 밀려 보이는 현상을 줄입니다.
+• 단일 상호작용 지점과 다중 상호작용 지점의 위치도 1×1 점유 크기에 맞춰 보정합니다. 기존 방향을 우선 보존하며, 축소된 구조물에서 지나치게 멀거나 중심에 놓인 위치는 인접 칸으로 조정할 수 있습니다.
+• VoidMonolith도 별도의 고정 이미지 크기 예외 없이 동일한 확대 설정을 사용합니다.
+
+[적용 시점 및 의존성]
+• 구조물 선택 목록과 이미지 확대 비율은 모드 설정에 저장됩니다.
+• 게임 시작 시 Def 로드가 끝난 뒤 선택된 구조물에 적용됩니다. 설정을 바꾼 뒤에는 게임을 재시작해야 하며, 진행 중인 세이브에도 시작 시 동일하게 적용됩니다.
+• Odyssey와 Biotech가 필요합니다.
+
+[English]
+Small Footprint lets you search and select buildable structures from active mods and change their actual occupied footprint to **1×1** in RimWorld 1.7. The selected building's construction, installation, reinstall blueprints, and construction frames are adjusted as well.
+
+[Selecting structures]
+• Filter the list by source mod and Architect category. Structure icons are displayed as 80×80 previews.
+• Search, select individual entries, select all visible entries, or clear the current selection.
+• Hide structures that were originally 1×1. This changes list visibility only; it does not alter an entry's selection or whether its settings are applied.
+• Selectable entries are player-buildable structures. VoidMonolith is included as a dedicated exception.
+• The initial selection contains 37 structures: 36 existing Odyssey/Biotech structures plus VoidMonolith. Newly discovered structures are not automatically selected.
+
+[Actual footprint]
+• Selected building ThingDefs receive a 1×1 occupied footprint.
+• The linked construction blueprints, install/reinstall blueprints, and construction frames also receive a 1×1 footprint, so the original larger footprint does not return while placing, building, installing, or reinstalling.
+• Image draw size is configured separately from the occupied footprint. Enlarging the image does not enlarge the building's actual occupied area.
+
+[Image scaling and position correction]
+• The base draw size is 1×1. The Mod Settings page provides an integer additional image scale from 0% to 500%.
+• 0% means 1×1, 50% means 1.5×1.5, and 100% means 2×2 draw size.
+• Graphic offsets, including directional offsets, are scaled with the image so large furniture graphics such as chairs are less likely to appear displaced from their intended cell.
+• Single and multiple interaction-cell offsets are adjusted for the 1×1 footprint. Existing directions are preferred; offsets that become too distant or remain at an unsuitable center position can be moved to an adjacent cell.
+• VoidMonolith uses the same base draw size and scale setting rather than a separate fixed-size exception.
+
+[Application and requirements]
+The selected structure list and image scale are saved in Mod Settings. Changes are applied after Def loading at game startup, so restart the game after changing the selection or scale. The same settings are used when loading an existing save. Odyssey and Biotech are required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Small-Footprint#readme</description>
 </ModMetaData>
