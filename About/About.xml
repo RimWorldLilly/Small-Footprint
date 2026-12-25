@@ -11,7 +11,7 @@
     <li><packageId>Ludeon.RimWorld.Biotech</packageId><displayName>Biotech</displayName></li>
   </modDependencies>
   <loadAfter><li>Ludeon.RimWorld.Odyssey</li><li>Ludeon.RimWorld.Biotech</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">1.4.9</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.4.10</modVersion>
   <description>[한국어]
 활성화된 모드에서 건축 가능한 구조물을 검색하고 선택해 실제 점유 공간을 1x1로 축소하는 RimWorld 1.7 모드입니다. 구조물 본체뿐 아니라 건설·설치·재설치 단계에 사용되는 관련 청사진과 프레임도 함께 1x1로 처리합니다.
 
@@ -63,6 +63,16 @@ Small Footprint lets you search and select buildable structures from active mods
 
 [Application and requirements]
 The selected structure list and image scale are saved in Mod Settings. Changes are applied after Def loading at game startup, so restart the game after changing the selection or scale. The same settings are used when loading an existing save. Odyssey and Biotech are required.
+
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Small-Footprint/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Small-Footprint/blob/main/LICENSE
 
 More details &amp; source code: https://github.com/RimWorldLilly/Small-Footprint#readme</description>
 </ModMetaData>
